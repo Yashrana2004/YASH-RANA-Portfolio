@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Yash Rana | Software Engineer & Full Stack Developer</title>
+  <meta name="description" content="Portfolio of Yash Rana — software engineer building scalable, AI-powered, cloud-native applications with performance and great UX." />
+  <meta name="author" content="Yash Rana" />
+
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Bricolage+Grotesque:wght@400;600;700;800&display=swap" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+
+  <style>
+    /* =========================================================
+       BASE / RESET
+    ========================================================= */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    ::-webkit-scrollbar { display: none; }
+    html, body { background: #e82b2b; }
+    body { font-family: 'Bricolage Grotesque', sans-serif; }
+
+    .portfolio { font-family: 'Bricolage Grotesque', sans-serif; }
+
+    /* =========================================================
+       HERO
+    ========================================================= */
+    .hero { display: flex; justify-content: space-between; align-items: center; gap: 5vw; width: 100%; flex-wrap: wrap; }
+    .hero-left { flex: 1; min-width: 280px; }
+    .hero-role { font-size: clamp(1.2rem, 2.5vw, 2.2rem); font-weight: 600; margin-top: 1rem; min-height: 45px; }
+    .cursor { animation: pf-blink 1s step-end infinite; }
+
+    .social-container { display: flex; justify-content: flex-start; align-items: center; gap: 22px; margin-top: 20px; }
+    .social-icon { width: 58px; height: 58px; border-radius: 50%; display: flex; justify-content: center; align-items: center; text-decoration: none; color: #000; background: rgba(255,255,255,0.18); border: 2px solid rgba(0,0,0,0.15); font-size: 26px; transition: all .3s ease; backdrop-filter: blur(10px); }
+    .social-icon:hover { transform: translateY(-8px) scale(1.15); background: #000; color: #fff; }
+
+    .edu-meta-text { font-size: clamp(0.85rem, 1.2vw, 1rem); line-height: 1.6; opacity: 0.8; margin-top: 4px; }
+    .edu-meta-text span { display: block; }
+
+    @keyframes pf-blink { 50% { opacity: 0; } }
+
+    /* =========================================================
+       SECTION LAYOUT
+    ========================================================= */
+    .portfolio section { position: relative; width: 100%; min-height: 100vh; overflow: hidden; }
+    .container { position: relative; width: 100%; min-height: 100vh; padding: 4vw; padding-top: clamp(2rem, 8vw, 4vw); display: flex; flex-direction: column; justify-content: space-between; gap: 1.5rem; transform-origin: bottom left; will-change: transform; }
+
+    .big { font-family: 'Bebas Neue', sans-serif; font-size: clamp(3.5rem, 12vw, 14rem); font-weight: 400; line-height: .85; text-transform: uppercase; letter-spacing: -.02em; }
+    .sub { font-size: clamp(1rem, 2.5vw, 2rem); max-width: 50ch; line-height: 1.4; font-weight: 400; }
+    .tag { font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .2em; }
+    .right { text-align: right; align-self: flex-end; }
+    .bottom { margin-top: auto; }
+    hr { border: none; border-top: 1px solid currentColor; opacity: .6; margin: 2vw 0; }
+    .cols { display: flex; gap: 3vw; flex-wrap: wrap; }
+    .cols > div { flex: 1; min-width: 180px; }
+    .label { font-weight: 700; font-size: .85rem; text-transform: uppercase; letter-spacing: .1em; margin-bottom: .5rem; }
+    .detail { font-size: clamp(.85rem, 1.3vw, 1.05rem); line-height: 1.5; opacity: .75; }
+
+    .bottom-row-flex { display: flex; justify-content: space-between; align-items: flex-end; width: 100%; gap: 4vw; margin-top: auto; flex-wrap: wrap; }
+    .btn-wrapper { margin-bottom: 4px; }
+
+    .resume-btn { position: relative; display: inline-flex; align-items: center; gap: 16px; background: #fff; color: #000; text-decoration: none; padding: 16px 36px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 0.95rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.12em; border: 2px solid #fff; border-radius: 0px; outline: 1px solid rgba(255,255,255,0.3); outline-offset: 4px; transition: all 0.4s cubic-bezier(0.16,1,0.3,1); white-space: nowrap; overflow: hidden; z-index: 1; }
+    .resume-btn::before { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: #000; transition: all 0.4s cubic-bezier(0.16,1,0.3,1); z-index: -1; }
+    .resume-btn:hover { color: #fff; outline: 2px solid #fff; outline-offset: 0px; transform: translateY(-2px); box-shadow: 0 15px 30px rgba(0,0,0,0.5); }
+    .resume-btn:hover::before { left: 0; }
+    .resume-btn i { font-size: 0.95em; transition: transform 0.3s cubic-bezier(0.16,1,0.3,1); }
+    .resume-btn:hover i { transform: rotate(45deg); }
+
+    .skills-grid { display: flex; flex-wrap: wrap; gap: 14px; }
+    .skill-chip { padding: 10px 20px; border: 2px solid currentColor; border-radius: 999px; font-weight: 700; font-size: 0.9rem; opacity: 0.85; transition: all .3s ease; }
+    .skill-chip:hover { opacity: 1; transform: translateY(-3px); }
+
+    .footer-copyright { display: flex; justify-content: space-between; align-items: center; width: 100%; padding-top: 2vw; border-top: 1px solid rgba(0,0,0,0.15); margin-top: 3vw; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.05em; opacity: 0.7; flex-wrap: wrap; gap: 15px; }
+
+    @media(max-width: 768px) {
+      .bottom-row-flex { flex-direction: column-reverse; align-items: flex-start; gap: 20px; }
+      .btn-wrapper { margin-bottom: 0; }
+      .footer-copyright { flex-direction: column; text-align: center; gap: 8px; padding-top: 4vw; }
+    }
+
+    /* Section colors */
+    .s1 .container { background: #e82b2b; color: #000; }
+    .s1 hr { border-color: #000; opacity: 1; }
+    .s2 .container { background: #000; color: #fff; }
+    .s3 .container { background: #F5F0E8; color: #000; }
+    .s4 .container { background: #1A3DE8; color: #fff; }
+    .s4 hr { border-color: rgba(255,255,255,.5); }
+    .s5 .container { background: #f4e817; color: #000; }
+
+    /* =========================================================
+       PRELOADER
+    ========================================================= */
+    .pf-preloader { position: fixed; inset: 0; z-index: 9999; display: flex; flex-direction: column; justify-content: flex-end; padding: 6vw; transition: opacity .8s cubic-bezier(0.76,0,0.24,1), transform .9s cubic-bezier(0.76,0,0.24,1), visibility .9s, background .3s ease, color .3s ease; overflow: hidden; will-change: transform, opacity; }
+    .pf-preloader.hidden { opacity: 0; visibility: hidden; transform: translateY(-100%); }
+    .portfolio.pf-prereveal > section { opacity: 0; transform: translateY(40px); }
+    .portfolio.pf-revealed > section { opacity: 1; transform: translateY(0); transition: opacity .9s ease .15s, transform .9s cubic-bezier(0.16,1,0.3,1) .15s; }
+    .pf-preloader-top { position: absolute; top: 6vw; left: 6vw; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: .2em; font-size: .9rem; }
+    .pf-count { font-family: 'Bebas Neue', sans-serif; font-size: clamp(6rem, 26vw, 26rem); line-height: .8; letter-spacing: -.02em; display: flex; align-items: flex-end; justify-content: flex-end; }
+    .pf-count sup { font-size: .3em; margin-bottom: .4em; font-family: 'Bricolage Grotesque', sans-serif; }
+    .pf-bar { position: relative; width: 100%; height: 6px; border-radius: 3px; margin-top: 2vw; overflow: hidden; }
+    .pf-bar-fill { position: absolute; inset: 0 auto 0 0; width: 0%; border-radius: 3px; transition: width 0.08s linear; }
+    .pf-preloader-name { font-family: 'Bebas Neue', sans-serif; font-size: clamp(2rem, 6vw, 5rem); line-height: .9; margin-bottom: 1vw; }
+
+    /* ===== Custom cursor ===== */
+    @media (pointer: fine) {
+      .pf-custom-cursor, .pf-custom-cursor * { cursor: none !important; }
+    }
+    .pf-cursor-arrow, .pf-cursor-ring { position: fixed; top: 0; left: 0; pointer-events: none; z-index: 10000; }
+    .pf-cursor-arrow { width: 24px; height: 24px; margin-left: -3px; margin-top: -2px; filter: drop-shadow(0 1px 2px rgba(0,0,0,0.35)); }
+    .pf-cursor-ring { width: 40px; height: 40px; border-radius: 50%; border: 2px solid rgba(0,0,0,0.6); box-shadow: 0 0 0 1px rgba(255,255,255,0.6); transition: background .25s ease, border-radius .2s ease; }
+    .pf-cursor-ring--hover { background: rgba(255,255,255,0.12); }
+    @media (pointer: coarse) { .pf-cursor-arrow, .pf-cursor-ring { display: none; } }
+  </style>
+</head>
+<body>
+  <div class="portfolio pf-prereveal" id="portfolio">
+    <div class="pf-cursor-ring" id="cursorRing"></div>
+    <div class="pf-cursor-arrow" id="cursorArrow">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M5 3L5 19L9.5 14.5L12.5 21L15 20L12 13.5L18 13.5L5 3Z" fill="#000" stroke="#fff" stroke-width="1.5" stroke-linejoin="round" />
+      </svg>
+    </div>
+
+    <div class="pf-preloader" id="preloader" style="background:#f4e817;color:#000;">
+      <div class="pf-preloader-top">Loading Portfolio</div>
+      <div class="pf-preloader-name">Yash Rana</div>
+      <div class="pf-count"><span id="pfCount">0</span><sup>%</sup></div>
+      <div class="pf-bar" id="pfBar" style="background:rgba(0,0,0,0.18);">
+        <div class="pf-bar-fill" id="pfBarFill" style="width:0%;background:#000;"></div>
+      </div>
+    </div>
+
+    <section class="s1">
+      <div class="container">
+        <div class="tag">01 — Who I Am</div>
+        <div class="hero">
+          <div class="hero-left">
+            <h1 class="big">I'm<br />Yash Rana</h1>
+            <div class="hero-role">I am a <span id="roleText"></span><span class="cursor">|</span></div>
+            <div class="social-container">
+              <a href="https://www.linkedin.com/in/yash-rana-507914250" class="social-icon" target="_blank" rel="noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+              <a href="https://github.com/Yashrana2004" class="social-icon" target="_blank" rel="noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
+              <a href="https://x.com/YRana56367" class="social-icon" target="_blank" rel="noreferrer" aria-label="X (Twitter)"><i class="fab fa-twitter"></i></a>
+              <a href="https://www.instagram.com/rana_yash_001" class="social-icon" target="_blank" rel="noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a> 
+            </div>
+          </div>
+        </div>
+        <hr />
+        <p class="sub bottom">Engineering intelligent software solutions that combine performance, scalability, and exceptional user experiences.</p>
+      </div>
+    </section>
+
+    <section class="s2">
+      <div class="container">
+        <div class="tag">02 — About Me</div>
+        <h2 class="big">The Developer</h2>
+        <p class="sub">Passionate about software engineering, cloud technologies, and AI — building solutions that are scalable, efficient, and user-centric.</p>
+        <hr />
+        <div class="cols">
+          <div>
+            <div class="label">Software Engineering</div>
+            <p class="detail">Focused on writing clean, maintainable, and efficient code while following modern software engineering principles, version control, testing, and scalable system design.</p>
+          </div>
+          <div>
+            <div class="label">Artificial Intelligence</div>
+            <p class="detail">Building intelligent applications by integrating machine learning and deep learning techniques with software engineering to solve practical, real-world challenges.</p>
+          </div>
+          <div>
+            <div class="label">Cloud &amp; AWS</div>
+            <p class="detail">Passionate about cloud technologies and distributed systems. Exploring AWS services to build secure, scalable, and reliable cloud-native applications.</p>
+          </div>
+        </div>
+        <div class="cols">
+          <div>
+            <div class="label">Full Stack Development</div>
+            <p class="detail">Responsive and scalable web applications using modern frontend and backend technologies, focused on clean architecture, performance, and intuitive experiences.</p>
+          </div>
+          <div>
+            <div class="label">Problem Solving</div>
+            <p class="detail">Solving challenging problems through analytical thinking, algorithmic approaches, and practical software solutions that deliver measurable value.</p>
+          </div>
+          <div>
+            <div class="label">Leadership &amp; Community</div>
+            <p class="detail">Leading technical initiatives as an AWS Student Builder Lead — organizing workshops, mentoring peers, and building developer communities.</p>
+          </div>
+        </div>
+        <div class="bottom-row-flex">
+          <p class="sub" style="max-width:40ch;">I believe great software is built by combining curiosity, continuous learning, and engineering excellence.</p>
+          <div class="btn-wrapper">
+            <a class="resume-btn" href="/resume/Resume.pdf" target="_blank" rel="noreferrer">Explore Resume <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="s3">
+      <div class="container">
+        <div class="tag">03 — Education &amp; Background</div>
+        <h2 class="big">Learn.<br />Grow.<br />Achieve.</h2>
+        <p class="sub">Education isn't just about earning degrees — it's about building knowledge, solving problems, and growing with every experience.</p>
+        <hr />
+        <div class="cols">
+          <div>
+            <div class="label">B.Tech Computer Science &amp; Engineering</div>
+            <p class="detail">Kiran &amp; Pallavi Global University (KPGU)</p>
+            <div class="edu-meta-text"><span>Timeline: 2025 – 2028</span><span>Status: Pursuing</span></div>
+          </div>
+          <div>
+            <div class="label">Diploma in Computer Engineering</div>
+            <p class="detail">UPL University of Sustainable Technology</p>
+            <div class="edu-meta-text"><span>Timeline: 2022 – 2025</span><span>Result: 10 CGPA</span></div>
+          </div>
+          <div>
+            <div class="label">Secondary School Certificate (SSC)</div>
+            <p class="detail">Priyadarshini School</p>
+            <div class="edu-meta-text"><span>Timeline: 2022</span><span>S.S.C. Score: 85.90%</span></div>
+          </div>
+        </div>
+        <hr />
+        <div class="cols">
+          <div>
+            <div class="label">Certifications</div>
+            <p class="detail">NPTEL Cloud Computing, Google Cloud Cybersecurity Track, Digital Forensics, plus fundamentals and applications of Machine Learning and Deep Learning architectures.</p>
+          </div>
+          <div>
+            <div class="label">Leadership</div>
+            <p class="detail">AWS Student Builder Group Leader, Coding Ninjas Club Technical Lead, and core coordinator for Google Developer Student Clubs (GDSC).</p>
+          </div>
+          <div>
+            <div class="label">Experience &amp; Training</div>
+            <p class="detail">IT Department Intern at Lupin Limited, Web Development Intern at IICL, professional Python training at Tops Technologies, and enterprise frameworks with Odoo.</p>
+          </div>
+        </div>
+        <p class="sub bottom">Continuously engineering with clear academic precision and high-performance design.</p>
+      </div>
+    </section>
+
+    <section class="s4">
+      <div class="container">
+        <div class="tag">04 — Skills, Abilities &amp; Projects</div>
+        <h2 class="big">Code.<br />Build.<br />Deploy.</h2>
+        <p class="sub">Engineering custom backend workflows, integrated automation tools, and optimized cloud systems designed for speed and long-term durability.</p>
+        <div class="skills-grid" id="skillsGrid"></div>
+        <hr />
+        <div class="cols">
+          <div>
+            <div class="label">Remotely Rapid File Transfer</div>
+            <p class="detail">A low-latency backend engineered with Python and Flask providing secure, high-speed remote file management for rapid network-to-network transfers.</p>
+          </div>
+          <div>
+            <div class="label">Image Tamper Detection</div>
+            <p class="detail">A computer-vision application built with ML models to detect image manipulation, capturing subtle digital edits and structural file anomalies.</p>
+          </div>
+          <div>
+            <div class="label">AI Based Crop Yield Prediction</div>
+            <p class="detail">An agricultural predictive analytics platform using ML to assess environmental variables, soil factors, and estimate real-time crop outcomes.</p>
+          </div>
+        </div>
+        <div class="cols">
+          <div>
+            <div class="label">Smart Irrigation System</div>
+            <p class="detail">An IoT ecosystem integrating sensors to optimize real-time soil moisture analysis and schedule resource-efficient water delivery.</p>
+          </div>
+          <div>
+            <div class="label">Automated Certificate Generator</div>
+            <p class="detail">A data-driven utility that processes large record sheets to auto-generate and format validated digital credentials in bulk.</p>
+          </div>
+          <div>
+            <div class="label">Water Supply Monitoring</div>
+            <p class="detail">A network tracking system to monitor flow patterns, calculate volumetric metrics, and instantly identify structural line anomalies.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="s5">
+      <div class="container">
+        <div class="tag">05 — Connect</div>
+        <h2 class="big">Let's<br />Build Something<br />Together.</h2>
+        <p class="sub">Always open to collaborating on secure backend infrastructures, optimization pipelines, or technical community initiatives. Let's build the next iteration.</p>
+        <hr />
+        <div class="cols">
+          <div>
+            <div class="label">Direct Contact</div>
+            <p class="detail">
+              <a href="mailto:ranayash13112004@gmail.com" style="color:inherit;text-decoration:none;font-weight:600;">ranayash13112004@gmail.com</a><br />
+              <a href="tel:+917016192817" style="color:inherit;text-decoration:none;font-weight:600;">+91 7016192817</a>
+            </p>
+          </div>
+        </div>
+        <div class="footer-copyright">
+          <span>© 2026 Yash Rana. All Rights Reserved.</span>
+          <span>Handcrafted with <strong>precision &amp; code</strong></span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+
+  <script>
+  (function () {
+    "use strict";
+
+    /* ---------- Skills chips ---------- */
+    var SKILLS = ["Python","C++","Java","JavaScript","PHP","Flask","SQLite","MySQL","PostgreSQL","AWS","Google Cloud","Firebase","Git","GitHub","HTML5","CSS3","jQuery","Bootstrap","Material UI","Android SDK","WordPress","Canva"];
+    var grid = document.getElementById("skillsGrid");
+    SKILLS.forEach(function (s) {
+      var el = document.createElement("span");
+      el.className = "skill-chip";
+      el.textContent = s;
+      grid.appendChild(el);
+    });
+
+    /* ---------- Typing role ---------- */
+    var ROLES = ["Software Engineer","Full Stack Developer","Frontend Developer","Backend Developer","UI/UX Designer","Cloud Enthusiast","AI/ML Enthusiast","AWS Student Builder Lead","Problem Solver"];
+    var roleEl = document.getElementById("roleText");
+    var roleIndex = 0, charIndex = 0, deleting = false;
+    function type() {
+      var current = ROLES[roleIndex];
+      if (!deleting) { roleEl.textContent = current.substring(0, charIndex++); }
+      else { roleEl.textContent = current.substring(0, charIndex--); }
+      var speed = deleting ? 50 : 100;
+      if (!deleting && charIndex === current.length + 1) { speed = 1800; deleting = true; }
+      if (deleting && charIndex === 0) { deleting = false; roleIndex = (roleIndex + 1) % ROLES.length; speed = 300; }
+      setTimeout(type, speed);
+    }
+    type();
+
+    /* ---------- Preloader ---------- */
+    var COLOR_STOPS = [
+      { upTo: 25, color: "#f4e817", fg: "#000" },
+      { upTo: 50, color: "#1A3DE8", fg: "#fff" },
+      { upTo: 75, color: "#F5F0E8", fg: "#000" },
+      { upTo: 90, color: "#000000", fg: "#fff" },
+      { upTo: 100, color: "#e82b2b", fg: "#fff" }
+    ];
+    var preloader = document.getElementById("preloader");
+    var pfCount = document.getElementById("pfCount");
+    var pfBar = document.getElementById("pfBar");
+    var pfBarFill = document.getElementById("pfBarFill");
+    var portfolio = document.getElementById("portfolio");
+
+    function applyTheme(p) {
+      var stop = COLOR_STOPS.find(function (s) { return p <= s.upTo; }) || COLOR_STOPS[COLOR_STOPS.length - 1];
+      preloader.style.background = stop.color;
+      preloader.style.color = stop.fg;
+      var track = stop.fg === "#fff" ? "rgba(255,255,255,0.25)" : "rgba(0,0,0,0.18)";
+      pfBar.style.background = track;
+      pfBarFill.style.background = stop.fg;
+    }
+
+    var start = null, duration = 4500, loaded = false;
+    function step(ts) {
+      if (!start) start = ts;
+      var next = Math.min(100, ((ts - start) / duration) * 100);
+      pfCount.textContent = Math.round(next);
+      pfBarFill.style.width = next + "%";
+      applyTheme(next);
+      if (next < 100) { requestAnimationFrame(step); }
+      else { setTimeout(reveal, 600); }
+    }
+    function reveal() {
+      loaded = true;
+      preloader.classList.add("hidden");
+      portfolio.classList.remove("pf-prereveal");
+      portfolio.classList.add("pf-revealed");
+      initScroll();
+    }
+    requestAnimationFrame(step);
+
+    /* ---------- Custom cursor ---------- */
+    (function () {
+      if (window.matchMedia("(pointer: coarse)").matches) return;
+      var arrow = document.getElementById("cursorArrow");
+      var ring = document.getElementById("cursorRing");
+      var mouse = { x: innerWidth / 2, y: innerHeight / 2 };
+      var rawMouse = { x: mouse.x, y: mouse.y };
+      var ringState = { x: mouse.x, y: mouse.y, w: 40, h: 40 };
+      var target = { x: mouse.x, y: mouse.y, w: 40, h: 40 };
+      var snapEl = null;
+      document.body.classList.add("pf-custom-cursor");
+
+      function getInteractive(el) {
+        return el && el.closest ? el.closest("a, button, .social-icon, .skill-chip, .resume-btn, [role='button']") : null;
+      }
+      addEventListener("mousemove", function (e) { rawMouse.x = e.clientX; rawMouse.y = e.clientY; });
+      addEventListener("mouseover", function (e) {
+        snapEl = getInteractive(e.target);
+        ring.classList.toggle("pf-cursor-ring--hover", !!snapEl);
+      });
+      addEventListener("mouseout", function (e) {
+        if (snapEl && !getInteractive(e.relatedTarget)) snapEl = null;
+      });
+
+      function loop() {
+        mouse.x += (rawMouse.x - mouse.x) * 0.4;
+        mouse.y += (rawMouse.y - mouse.y) * 0.4;
+        arrow.style.transform = "translate(" + mouse.x + "px, " + mouse.y + "px)";
+
+        if (snapEl && document.contains(snapEl)) {
+          var r = snapEl.getBoundingClientRect(), pad = 6;
+          target.x = r.left + r.width / 2;
+          target.y = r.top + r.height / 2;
+          target.w = r.width + pad * 2;
+          target.h = r.height + pad * 2;
+        } else {
+          target.x = rawMouse.x; target.y = rawMouse.y; target.w = 40; target.h = 40;
+        }
+        var s = snapEl ? 0.35 : 0.18;
+        ringState.x += (target.x - ringState.x) * s;
+        ringState.y += (target.y - ringState.y) * s;
+        ringState.w += (target.w - ringState.w) * s;
+        ringState.h += (target.h - ringState.h) * s;
+        ring.style.width = ringState.w + "px";
+        ring.style.height = ringState.h + "px";
+        ring.style.borderRadius = snapEl ? "10px" : "50%";
+        ring.style.transform = "translate(" + (ringState.x - ringState.w / 2) + "px, " + (ringState.y - ringState.h / 2) + "px)";
+        requestAnimationFrame(loop);
+      }
+      requestAnimationFrame(loop);
+    })();
+
+    /* ---------- GSAP + Lenis scroll ---------- */
+    function initScroll() {
+      if (!window.gsap || !window.ScrollTrigger) return;
+      gsap.registerPlugin(ScrollTrigger);
+
+      var lenis = new Lenis();
+      lenis.on("scroll", ScrollTrigger.update);
+      gsap.ticker.add(function (time) { lenis.raf(time * 1000); });
+      gsap.ticker.lagSmoothing(0);
+
+      var sections = gsap.utils.toArray(".portfolio section");
+      sections.forEach(function (section, i) {
+        var container = section.querySelector(".container");
+        if (i > 0 && container) {
+          gsap.set(container, { rotation: 30 });
+          gsap.to(container, {
+            rotation: 0, ease: "none",
+            scrollTrigger: { trigger: section, start: "top bottom", end: "top 25%", scrub: true }
+          });
+        }
+        if (i < sections.length - 1) {
+          ScrollTrigger.create({ trigger: section, start: "bottom bottom", end: "bottom top", pin: true, pinSpacing: false });
+        }
+      });
+      ScrollTrigger.refresh();
+    }
+  })();
+  </script>
+</body>
+</html>
